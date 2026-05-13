@@ -105,10 +105,20 @@ class TransactionService {
             };
         });
 
+        const finalBalance = totalIncome - totalExpense;
+
         return {
             transactions: formatted,
-            totalIncome: formatRupiah(totalIncome), // Format di akhir
-            totalExpense: formatRupiah(totalExpense),
+
+                // raw number
+                totalIncome,
+                totalExpense,
+                finalBalance,
+
+                // formatted
+                totalIncomeFormatted: formatRupiah(totalIncome),
+                totalExpenseFormatted: formatRupiah(totalExpense),
+                finalBalanceFormatted: formatRupiah(finalBalance),
         };
     }
     

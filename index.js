@@ -27,7 +27,7 @@ const limiter = rateLimit({
     headers: true,
 });
 
-app.use(limiter);
+// app.use(limiter);
 app.use(methodOverride("_method"));
 app.use(express.urlencoded({ extended: true })); // Middleware untuk parsing form data
 app.use(express.json()); // Middleware untuk parsing JSON

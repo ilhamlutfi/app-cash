@@ -24,19 +24,31 @@ class transactionController {
     }
 
     byMonth = async (req, res) => {
-        const { year, month } = req.params;
+        const {
+            year,
+            month
+        } = req.params;
 
-        const { transactions, totalIncome, totalExpense } = await this.transactionService.getTransactionsByMonth(year, month);
+        const {
+            transactions,
+            totalIncomeFormatted,
+            totalExpenseFormatted,
+            finalBalanceFormatted
+        } = await this.transactionService.getTransactionsByMonth(year, month);
 
-        const namaBulan = dayjs().month(month - 1).locale('id').format('MMMM');
+        const namaBulan = dayjs()
+            .month(month - 1)
+            .locale('id')
+            .format('MMMM');
 
         return render('transaction/by-month', {
             transactions,
             bulan: month,
             tahun: year,
             namaBulan,
-            totalIncome,
-            totalExpense
+            totalIncome: totalIncomeFormatted,
+            totalExpense: totalExpenseFormatted,
+            finalBalance: finalBalanceFormatted
         }, req, res);
     }
 
